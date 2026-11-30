@@ -6,14 +6,7 @@
 
 Пишу веб-сервисы, Telegram-ботов и скрипты автоматизации. Иногда делаю инди-игры.
 
-**Стек:** `React` • `TypeScript` • `Astro` • `Python` • `Supabase` • `FFmpeg` • `Gemini API` • `Godot`
 
-### Проекты
-- **AI Shorts Clipper** — бот для нарезки вертикальных роликов 9:16 с ASS-субтитрами (`Python`, `Gemini API`, `FFmpeg`, `yt-dlp`)
-- **Task Sync** — таск-трекер с синхронизацией в Telegram (`React`, `TypeScript`, `Supabase`)
-- **Skidki & Media** — агрегаторы и контентные сайты (`Astro`, `React`, `Tailwind`)
-- **RedCircleGame & Chill Tower** — прототипы 3D пати-игры и вертикального платформера (`Godot`)
-- **Automation** — интеграции CRM/Mindbox, Apps Script, userscripts и Android WebView-сборки
 
 <br/>
 
