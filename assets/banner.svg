@@ -1,89 +1,196 @@
-<svg width="850" height="220" viewBox="0 0 850 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="850" height="240" viewBox="0 0 850 240" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Маска мякоти, чтобы сок не вылезал за края дольки -->
+    <!-- Фильтр вязкой жидкости (metaball / gooey effect) -->
+    <filter id="goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur" />
+      <feColorMatrix in="blur" mode="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 20 -8" result="goo" />
+      <feBlend in="SourceGraphic" in2="goo" />
+    </filter>
+
+    <!-- Маска мякоти для потоков сока внутри дольки -->
     <clipPath id="pulpClip">
-      <path d="M 0 0 A 84 84 0 0 0 168 0 Z" />
+      <path d="M 8 0 A 92 92 0 0 0 192 0 Z" />
     </clipPath>
 
-    <!-- Блик на соке -->
-    <linearGradient id="juiceShine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FF758F" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#E11D48" stop-opacity="0.85"/>
+    <!-- Маска корки для полосок -->
+    <clipPath id="rindClip">
+      <path d="M -10 0 A 110 110 0 0 0 210 0 Z" />
+    </clipPath>
+
+    <!-- Градиент мякоти (глубокий сочный рубин) -->
+    <radialGradient id="pulpGrad" cx="50%" cy="10%" r="90%">
+      <stop offset="0%" stop-color="#FF4D6D"/>
+      <stop offset="55%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </radialGradient>
+
+    <!-- Градиент фона -->
+    <radialGradient id="bgGrad" cx="75%" cy="45%" r="80%">
+      <stop offset="0%" stop-color="#1A0A10"/>
+      <stop offset="55%" stop-color="#090F0D"/>
+      <stop offset="100%" stop-color="#050807"/>
+    </radialGradient>
+
+    <!-- Градиент глянцевого сока -->
+    <linearGradient id="juiceFlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF758F" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Градиент текста -->
+    <linearGradient id="textGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#FFE4E6"/>
+      <stop offset="100%" stop-color="#FF4D6D"/>
     </linearGradient>
   </defs>
 
-  <!-- Чистый темный фон -->
-  <rect x="0.5" y="0.5" width="849" height="219" rx="16" fill="#080D0B" stroke="#1E2923" stroke-width="1"/>
+  <!-- Фон -->
+  <rect x="0.5" y="0.5" width="849" height="239" rx="20" fill="url(#bgGrad)" stroke="#1F2E27" stroke-width="1"/>
 
-  <!-- Никнейм слева -->
-  <text x="56" y="122" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-1">Ap6y3ukLeo</text>
+  <!-- Лужа сока внизу справа (отражение и пульсация от капель) -->
+  <ellipse cx="670" cy="228" rx="95" ry="7" fill="#E11D48" fill-opacity="0.45">
+    <animate attributeName="rx" values="90; 102; 90" dur="3.4s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="670" cy="228" rx="55" ry="3.5" fill="#FF758F" fill-opacity="0.55">
+    <animate attributeName="rx" values="50; 64; 50" dur="3.4s" repeatCount="indefinite"/>
+  </ellipse>
 
-  <!-- Арбузная долька справа -->
-  <g transform="translate(610, 56)">
-    <!-- Зеленая корка -->
-    <path d="M -14 0 A 98 98 0 0 0 182 0 Z" fill="#15803D"/>
+  <!-- Вязкий сок, стекающий с букв ника -->
+  <g filter="url(#goo)" fill="#F43F5E">
+    <!-- Базовая полоска под буквами для склейки капель -->
+    <rect x="78" y="136" width="10" height="8" rx="4"/>
+    <rect x="215" y="136" width="12" height="8" rx="4"/>
+    <rect x="342" y="136" width="10" height="8" rx="4"/>
+
+    <!-- Капля с буквы A -->
+    <circle cx="83" cy="142" r="5.5">
+      <animate attributeName="cy" values="140; 156; 218" keyTimes="0; 0.65; 1" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="5.5; 4.5; 2.5" keyTimes="0; 0.7; 1" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1; 1; 0" keyTimes="0; 0.85; 1" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Капля с буквы 3/u -->
+    <circle cx="221" cy="142" r="6">
+      <animate attributeName="cy" values="140; 162; 222" keyTimes="0; 0.6; 1" begin="1.5s" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="6; 5; 2.5" keyTimes="0; 0.7; 1" begin="1.5s" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1; 1; 0" keyTimes="0; 0.85; 1" begin="1.5s" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Капля с буквы L -->
+    <circle cx="347" cy="142" r="5">
+      <animate attributeName="cy" values="140; 154; 216" keyTimes="0; 0.7; 1" begin="2.7s" dur="4.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="5; 4; 2" keyTimes="0; 0.75; 1" begin="2.7s" dur="4.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1; 1; 0" keyTimes="0; 0.85; 1" begin="2.7s" dur="4.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Никнейм -->
+  <text x="56" y="142" fill="url(#textGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="900" letter-spacing="-2">Ap6y3ukLeo</text>
+
+  <!-- Вязкий сок, стекающий с арбуза вниз в лужу -->
+  <g filter="url(#goo)" fill="#F43F5E">
+    <!-- Точки отрыва под коркой арбуза -->
+    <ellipse cx="645" cy="158" rx="14" ry="8"/>
+    <ellipse cx="685" cy="154" rx="12" ry="7"/>
+    <ellipse cx="722" cy="142" rx="10" ry="6"/>
+
+    <!-- Поток 1 -->
+    <circle cx="645" cy="160" r="7.5">
+      <animate attributeName="cy" values="158; 178; 226" keyTimes="0; 0.6; 1" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="7.5; 6; 3.5" keyTimes="0; 0.65; 1" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Поток 2 -->
+    <circle cx="685" cy="156" r="8">
+      <animate attributeName="cy" values="154; 176; 226" keyTimes="0; 0.55; 1" begin="0.9s" dur="3.1s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="8; 6.5; 4" keyTimes="0; 0.65; 1" begin="0.9s" dur="3.1s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Поток 3 -->
+    <circle cx="722" cy="144" r="6.5">
+      <animate attributeName="cy" values="142; 166; 226" keyTimes="0; 0.6; 1" begin="1.8s" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="6.5; 5; 3" keyTimes="0; 0.7; 1" begin="1.8s" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <!-- База лужи для слияния капель -->
+    <ellipse cx="678" cy="227" rx="52" ry="5"/>
+  </g>
+
+  <!-- Крупная сочная долька арбуза под углом -->
+  <g transform="translate(565, 38) rotate(12)">
+    <!-- Темно-зеленая корка -->
+    <path d="M -10 0 A 110 110 0 0 0 210 0 Z" fill="#15803D"/>
+    <!-- Полосы на корке -->
+    <g clip-path="url(#rindClip)" stroke="#052E16" stroke-width="9" stroke-opacity="0.45">
+      <path d="M 25 70 L 10 115"/>
+      <path d="M 65 88 L 58 118"/>
+      <path d="M 105 92 L 105 120"/>
+      <path d="M 145 86 L 155 118"/>
+      <path d="M 180 68 L 198 110"/>
+    </g>
+
     <!-- Белая прослойка -->
-    <path d="M -6 0 A 90 90 0 0 0 174 0 Z" fill="#ECFDF5"/>
-    <!-- Красная мякоть -->
-    <path d="M 0 0 A 84 84 0 0 0 168 0 Z" fill="#F43F5E"/>
+    <path d="M 0 0 A 100 100 0 0 0 200 0 Z" fill="#ECFDF5"/>
 
-    <!-- Слой сока, стекающего внутри мякоти по косточкам -->
+    <!-- Сочная мякоть -->
+    <path d="M 8 0 A 92 92 0 0 0 192 0 Z" fill="url(#pulpGrad)"/>
+
+    <!-- Живой стекающий сок прямо по мякоти и косточкам -->
     <g clip-path="url(#pulpClip)">
-      <!-- Поток сока 1 (через левую косточку) -->
-      <path d="M 48 -10 C 48 15, 51 25, 50 45 C 49 60, 52 70, 50 85" stroke="url(#juiceShine)" stroke-width="7" stroke-linecap="round" fill="none">
-        <animate attributeName="stroke-dasharray" values="10,90; 45,60; 20,80; 10,90" dur="3.6s" repeatCount="indefinite"/>
-        <animate attributeName="stroke-dashoffset" values="0; -40; -95" dur="3.6s" repeatCount="indefinite"/>
+      <!-- Блик влажности по верхнему краю -->
+      <path d="M 16 4 Q 100 14 184 4" stroke="#FFE4E6" stroke-width="3" stroke-opacity="0.35" stroke-linecap="round"/>
+
+      <!-- Струйка 1 (левая) -->
+      <path d="M 52 -10 C 52 18, 56 32, 52 52 C 49 68, 54 80, 52 96" stroke="url(#juiceFlow)" stroke-width="8" stroke-linecap="round">
+        <animate attributeName="stroke-dasharray" values="18,95; 55,60; 22,90; 18,95" dur="3.1s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-dashoffset" values="0; -45; -115" dur="3.1s" repeatCount="indefinite"/>
       </path>
 
-      <!-- Поток сока 2 (через центральную косточку) -->
-      <path d="M 84 -10 C 84 18, 84 35, 84 58 C 84 72, 84 80, 84 92" stroke="url(#juiceShine)" stroke-width="8" stroke-linecap="round" fill="none">
-        <animate attributeName="stroke-dasharray" values="15,85; 55,50; 15,85" dur="4.2s" repeatCount="indefinite"/>
-        <animate attributeName="stroke-dashoffset" values="0; -35; -100" dur="4.2s" repeatCount="indefinite"/>
+      <!-- Струйка 2 (центр) -->
+      <path d="M 100 -10 C 100 20, 97 42, 100 66 C 102 80, 100 88, 100 102" stroke="url(#juiceFlow)" stroke-width="10" stroke-linecap="round">
+        <animate attributeName="stroke-dasharray" values="24,90; 65,55; 24,90" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-dashoffset" values="0; -50; -120" dur="3.6s" repeatCount="indefinite"/>
       </path>
 
-      <!-- Поток сока 3 (через правую косточку) -->
-      <path d="M 119 -10 C 119 15, 117 28, 118 48 C 119 62, 116 72, 118 85" stroke="url(#juiceShine)" stroke-width="6.5" stroke-linecap="round" fill="none">
-        <animate attributeName="stroke-dasharray" values="12,88; 40,60; 12,88" dur="3.9s" repeatCount="indefinite"/>
-        <animate attributeName="stroke-dashoffset" values="-15; -55; -115" dur="3.9s" repeatCount="indefinite"/>
+      <!-- Струйка 3 (правая) -->
+      <path d="M 148 -10 C 148 16, 144 34, 148 54 C 151 68, 146 80, 148 96" stroke="url(#juiceFlow)" stroke-width="7.5" stroke-linecap="round">
+        <animate attributeName="stroke-dasharray" values="16,95; 50,65; 16,95" dur="2.9s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-dashoffset" values="-20; -65; -135" dur="2.9s" repeatCount="indefinite"/>
       </path>
     </g>
 
-    <!-- Косточки (четко внутри мякоти) -->
-    <!-- Левая -->
-    <g transform="translate(50, 32) rotate(-22)">
-      <path d="M 0 -7 C 4.5 -2, 4.5 5, 0 7 C -4.5 5, -4.5 -2, 0 -7 Z" fill="#0F172A"/>
-      <ellipse cx="-1.3" cy="-1" rx="0.8" ry="2.2" fill="#FFFFFF" fill-opacity="0.45"/>
+    <!-- Косточки (жестко внутри мякоти, с влажными бликами) -->
+    <!-- 1. Левая -->
+    <g transform="translate(52, 32) rotate(-32)">
+      <path d="M 0 -7.5 C 5 -2, 5 5.5, 0 7.5 C -5 5.5, -5 -2, 0 -7.5 Z" fill="#09090B"/>
+      <ellipse cx="-1.5" cy="-1.2" rx="0.9" ry="2.4" fill="#FFFFFF" fill-opacity="0.55"/>
     </g>
-
-    <!-- Центральная нижняя -->
-    <g transform="translate(84, 52)">
-      <path d="M 0 -7.5 C 4.8 -2, 4.8 5.5, 0 7.5 C -4.8 5.5, -4.8 -2, 0 -7.5 Z" fill="#0F172A"/>
-      <ellipse cx="-1.4" cy="-1" rx="0.8" ry="2.4" fill="#FFFFFF" fill-opacity="0.45"/>
+    <!-- 2. Левая нижняя -->
+    <g transform="translate(76, 56) rotate(-14)">
+      <path d="M 0 -7.5 C 5 -2, 5 5.5, 0 7.5 C -5 5.5, -5 -2, 0 -7.5 Z" fill="#09090B"/>
+      <ellipse cx="-1.5" cy="-1.2" rx="0.9" ry="2.4" fill="#FFFFFF" fill-opacity="0.55"/>
     </g>
-
-    <!-- Центральная верхняя -->
-    <g transform="translate(84, 22)">
-      <path d="M 0 -6.5 C 4 -1.5, 4 4.5, 0 6.5 C -4 4.5, -4 -1.5, 0 -6.5 Z" fill="#0F172A"/>
-      <ellipse cx="-1.2" cy="-1" rx="0.7" ry="2" fill="#FFFFFF" fill-opacity="0.45"/>
+    <!-- 3. Центр верх -->
+    <g transform="translate(100, 26)">
+      <path d="M 0 -7 C 4.5 -1.5, 4.5 5, 0 7 C -4.5 5, -4.5 -1.5, 0 -7 Z" fill="#09090B"/>
+      <ellipse cx="-1.3" cy="-1" rx="0.8" ry="2.1" fill="#FFFFFF" fill-opacity="0.55"/>
     </g>
-
-    <!-- Правая -->
-    <g transform="translate(118, 32) rotate(22)">
-      <path d="M 0 -7 C 4.5 -2, 4.5 5, 0 7 C -4.5 5, -4.5 -2, 0 -7 Z" fill="#0F172A"/>
-      <ellipse cx="-1.3" cy="-1" rx="0.8" ry="2.2" fill="#FFFFFF" fill-opacity="0.45"/>
+    <!-- 4. Центр низ -->
+    <g transform="translate(100, 68)">
+      <path d="M 0 -8 C 5.2 -2, 5.2 6, 0 8 C -5.2 6, -5.2 -2, 0 -8 Z" fill="#09090B"/>
+      <ellipse cx="-1.6" cy="-1.2" rx="1" ry="2.5" fill="#FFFFFF" fill-opacity="0.55"/>
     </g>
-
-    <!-- Капли сока, скатывающиеся с нижней части корки -->
-    <!-- Капля 1 -->
-    <path d="M 84 97 C 87 101, 87 105, 84 107 C 81 105, 81 101, 84 97 Z" fill="#F43F5E">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 0,4; 0,32" keyTimes="0; 0.65; 1" dur="3.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.2; 0.85; 1" dur="3.2s" repeatCount="indefinite"/>
-    </path>
-
-    <!-- Капля 2 -->
-    <path d="M 62 94 C 64.5 97.5, 64.5 101, 62 102.5 C 59.5 101, 59.5 97.5, 62 94 Z" fill="#F43F5E">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 0,3; 0,28" keyTimes="0; 0.6; 1" begin="1.4s" dur="3.6s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.2; 0.85; 1" begin="1.4s" dur="3.6s" repeatCount="indefinite"/>
-    </path>
+    <!-- 5. Правая нижняя -->
+    <g transform="translate(124, 56) rotate(14)">
+      <path d="M 0 -7.5 C 5 -2, 5 5.5, 0 7.5 C -5 5.5, -5 -2, 0 -7.5 Z" fill="#09090B"/>
+      <ellipse cx="-1.5" cy="-1.2" rx="0.9" ry="2.4" fill="#FFFFFF" fill-opacity="0.55"/>
+    </g>
+    <!-- 6. Правая -->
+    <g transform="translate(148, 32) rotate(32)">
+      <path d="M 0 -7.5 C 5 -2, 5 5.5, 0 7.5 C -5 5.5, -5 -2, 0 -7.5 Z" fill="#09090B"/>
+      <ellipse cx="-1.5" cy="-1.2" rx="0.9" ry="2.4" fill="#FFFFFF" fill-opacity="0.55"/>
+    </g>
   </g>
 </svg>
