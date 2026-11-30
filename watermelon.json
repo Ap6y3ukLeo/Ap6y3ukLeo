@@ -1,0 +1,17 @@
+{
+  "type": "normal",
+  "fileName": "profile-watermelon.svg",
+  "backgroundColor": "#080D0B",
+  "foregroundColor": "#ECFDF5",
+  "strongColor": "#FF3355",
+  "weakColor": "#6EE7B7",
+  "radarColor": "#FF3355",
+  "growingAnimation": true,
+  "contribColors": [
+    "#0F291E",
+    "#15803D",
+    "#FDA4AF",
+    "#F43F5E",
+    "#E11D48"
+  ]
+}
